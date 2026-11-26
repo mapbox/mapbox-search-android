@@ -16,6 +16,15 @@
 - Common SDK `24.36.0-rc.1`
 - Maps SDK `11.36.0-rc.1`
 
+## 2.35.3
+
+### Mapbox dependencies
+- Search Native SDK `2.35.3`
+- Common SDK `24.35.3`
+- Maps SDK `11.35.3`
+
+
+
 ## 2.35.2
 
 ### Mapbox dependencies
