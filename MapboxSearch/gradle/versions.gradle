@@ -45,9 +45,9 @@ ext {
 
     version = [
             // Mapbox
-            mapboxSearchNative      : '2.37.0-rc.1-SNAPSHOT-12-07--18-19.git-68db181',
-            mapboxCommon            : '24.37.0-rc.1-SNAPSHOT-12-07--18-19.git-68db181',
-            mapboxMaps              : '11.37.0-rc.1-SNAPSHOT-12-07--18-19.git-68db181',
+            mapboxSearchNative      : '2.37.0-rc.1-SNAPSHOT-12-07--21-21.git-0b9c567',
+            mapboxCommon            : '24.37.0-rc.1-SNAPSHOT-12-07--21-21.git-0b9c567',
+            mapboxMaps              : '11.37.0-rc.1-SNAPSHOT-12-07--21-21.git-0b9c567',
             mapboxTurf              : '6.15.0',
             mapboxBase              : '0.8.0',
             mapboxTestDsl           : '0.1.5',
