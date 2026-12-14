@@ -1,5 +1,14 @@
 # Changelog for the Mapbox Search SDK for Android
 
+## 2.38.0-rc.1
+
+### Mapbox dependencies
+- Search Native SDK `2.38.0-rc.1`
+- Common SDK `24.38.0-rc.1`
+- Maps SDK `11.38.0-rc.1`
+
+
+
 ## 2.37.0
 
 ### Mapbox dependencies
