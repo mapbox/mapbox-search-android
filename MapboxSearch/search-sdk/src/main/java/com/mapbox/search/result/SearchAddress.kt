@@ -528,6 +528,7 @@ internal fun SearchAddress.mapToCore(): CoreSearchAddress {
         district,
         regionInfo?.mapToCore() ?: region?.let { CoreSearchAddressRegion(it, null, null) },
         countryInfo?.mapToCore() ?: country?.let { CoreSearchAddressCountry(it, null, null) },
+        null,
     )
 }
 

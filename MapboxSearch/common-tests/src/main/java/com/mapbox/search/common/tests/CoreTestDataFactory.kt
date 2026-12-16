@@ -303,7 +303,8 @@ fun createCoreSearchAddress(
     place,
     district,
     region ?: defaultValue?.let { createCoreSearchAddressRegion(name = it) },
-    country ?: defaultValue?.let { createCoreSearchAddressCountry(name = it) }
+    country ?: defaultValue?.let { createCoreSearchAddressCountry(name = it) },
+    null,
 )
 
 fun createTestCoreRequestOptions(

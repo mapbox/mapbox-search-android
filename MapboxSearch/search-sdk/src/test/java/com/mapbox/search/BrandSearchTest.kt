@@ -268,7 +268,7 @@ internal class BrandSearchTest {
         const val TEST_RESPONSE_UUID = "UUID test"
 
         val TEST_USER_LOCATION: Point = Point.fromLngLat(10.0, 11.0)
-        val TEST_SEARCH_ADDRESS = SearchAddress(null, null, null, null, null, null, null, null, null)
+        val TEST_SEARCH_ADDRESS = SearchAddress(null, null, null, null, null, null, null, null, null, null)
         val TEST_SEARCH_REQUEST_CONTEXT = SearchRequestContext(apiType = CoreApiType.SEARCH_BOX, responseUuid = TEST_RESPONSE_UUID)
 
         val TEST_CORE_SEARCH_RESULT = createTestCoreSearchResult(
