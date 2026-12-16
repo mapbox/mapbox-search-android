@@ -5,16 +5,15 @@ import com.mapbox.common.Event
 import com.mapbox.common.EventsServiceError
 import com.mapbox.common.EventsServiceInterface
 import com.mapbox.common.EventsServiceObserver
-import com.mapbox.common.location.LocationProvider
-import com.mapbox.geojson.Point
 import com.mapbox.search.ResponseInfo
 import com.mapbox.search.analytics.events.SearchFeedbackEvent
 import com.mapbox.search.base.BuildConfig
 import com.mapbox.search.base.logger.logd
 import com.mapbox.search.base.logger.loge
 import com.mapbox.search.base.throwDebug
-import com.mapbox.search.base.utils.extension.toPoint
 import com.mapbox.search.common.CompletionCallback
+import com.mapbox.search.common.concurrent.MainThreadWorker
+import com.mapbox.search.common.concurrent.SearchSdkMainThreadWorker
 import com.mapbox.search.record.FavoriteRecord
 import com.mapbox.search.record.HistoryRecord
 import com.mapbox.search.result.SearchResult
@@ -25,7 +24,7 @@ internal class AnalyticsServiceImpl(
     private val eventsService: EventsServiceInterface,
     private val eventsJsonParser: AnalyticsEventJsonParser,
     private val feedbackEventsFactory: SearchFeedbackEventsFactory,
-    private val locationProvider: LocationProvider?
+    private val mainThreadWorker: MainThreadWorker = SearchSdkMainThreadWorker,
 ) : AnalyticsService {
 
     init {
@@ -54,22 +53,12 @@ internal class AnalyticsServiceImpl(
         event: FeedbackEvent,
         callback: CompletionCallback<Unit>?
     ) {
-        locationProvider?.getLastLocation {
+        mainThreadWorker.post {
             createFeedbackEvent(
                 searchResult = searchResult,
                 responseInfo = responseInfo,
-                currentLocation = it?.toPoint(),
                 event = event,
-                callback = object : CompletionCallback<SearchFeedbackEvent> {
-                    override fun onComplete(result: SearchFeedbackEvent) {
-                        sendFeedbackInternal(result, callback)
-                    }
-
-                    override fun onError(e: Exception) {
-                        loge("Unable to send event $event: ${e.message}")
-                        callback?.onError(e)
-                    }
-                }
+                callback = sendingCallback(event, callback),
             )
         }
     }
@@ -80,58 +69,47 @@ internal class AnalyticsServiceImpl(
         event: FeedbackEvent,
         callback: CompletionCallback<Unit>?
     ) {
-        locationProvider?.getLastLocation {
+        mainThreadWorker.post {
             createFeedbackEvent(
                 searchSuggestion = searchSuggestion,
                 responseInfo = responseInfo,
-                currentLocation = it?.toPoint(),
                 event = event,
-                callback = object : CompletionCallback<SearchFeedbackEvent> {
-                    override fun onComplete(result: SearchFeedbackEvent) {
-                        sendFeedbackInternal(result, callback)
-                    }
-
-                    override fun onError(e: Exception) {
-                        loge("Unable to send event $event: ${e.message}")
-                        callback?.onError(e)
-                    }
-                }
+                callback = sendingCallback(event, callback),
             )
         }
     }
 
     override fun sendFeedback(historyRecord: HistoryRecord, event: FeedbackEvent, callback: CompletionCallback<Unit>?) {
-        locationProvider?.getLastLocation {
-            val feedbackEvent = feedbackEventsFactory.createSearchFeedbackEvent(historyRecord, event, currentLocation = it?.toPoint())
+        mainThreadWorker.post {
+            val feedbackEvent = feedbackEventsFactory.createSearchFeedbackEvent(historyRecord, event)
             sendFeedbackInternal(feedbackEvent, callback)
         }
     }
 
     override fun sendFeedback(favoriteRecord: FavoriteRecord, event: FeedbackEvent, callback: CompletionCallback<Unit>?) {
-        locationProvider?.getLastLocation {
-            val feedbackEvent = feedbackEventsFactory.createSearchFeedbackEvent(favoriteRecord, event, currentLocation = it?.toPoint())
+        mainThreadWorker.post {
+            val feedbackEvent = feedbackEventsFactory.createSearchFeedbackEvent(favoriteRecord, event)
             sendFeedbackInternal(feedbackEvent, callback)
         }
     }
 
     override fun sendMissingResultFeedback(event: MissingResultFeedbackEvent, callback: CompletionCallback<Unit>?) {
-        locationProvider?.getLastLocation {
-            feedbackEventsFactory.createSearchFeedbackEvent(
-                event,
-                currentLocation = it?.toPoint(),
-                object : CompletionCallback<SearchFeedbackEvent> {
-                    override fun onComplete(result: SearchFeedbackEvent) {
-                        sendFeedbackInternal(result, callback)
-                    }
-
-                    override fun onError(e: Exception) {
-                        loge("Unable to send event $event: ${e.message}")
-                        callback?.onError(e)
-                    }
-                }
-            )
+        mainThreadWorker.post {
+            feedbackEventsFactory.createSearchFeedbackEvent(event, sendingCallback(event, callback))
         }
     }
+
+    private fun sendingCallback(event: Any, callback: CompletionCallback<Unit>?) =
+        object : CompletionCallback<SearchFeedbackEvent> {
+            override fun onComplete(result: SearchFeedbackEvent) {
+                sendFeedbackInternal(result, callback)
+            }
+
+            override fun onError(e: Exception) {
+                loge("Unable to send event $event: ${e.message}")
+                callback?.onError(e)
+            }
+        }
 
     private fun sendFeedbackInternal(feedbackEvent: SearchFeedbackEvent, callback: CompletionCallback<Unit>?) {
         try {
@@ -151,7 +129,6 @@ internal class AnalyticsServiceImpl(
     private fun createFeedbackEvent(
         searchResult: SearchResult,
         responseInfo: ResponseInfo?,
-        currentLocation: Point?,
         event: FeedbackEvent? = null,
         asTemplate: Boolean = false,
         callback: CompletionCallback<SearchFeedbackEvent>
@@ -160,7 +137,6 @@ internal class AnalyticsServiceImpl(
             baseRawSearchResult = searchResult.base.rawSearchResult,
             requestOptions = searchResult.requestOptions,
             searchResponse = responseInfo?.coreSearchResponse,
-            currentLocation = currentLocation,
             isReproducible = responseInfo?.isReproducible,
             event = event,
             isCached = searchResult.indexableRecord != null,
@@ -172,7 +148,6 @@ internal class AnalyticsServiceImpl(
     private fun createFeedbackEvent(
         searchSuggestion: SearchSuggestion,
         responseInfo: ResponseInfo?,
-        currentLocation: Point?,
         event: FeedbackEvent? = null,
         asTemplate: Boolean = false,
         callback: CompletionCallback<SearchFeedbackEvent>
@@ -181,7 +156,6 @@ internal class AnalyticsServiceImpl(
             baseRawSearchResult = searchSuggestion.base.rawSearchResult,
             requestOptions = searchSuggestion.requestOptions,
             searchResponse = responseInfo?.coreSearchResponse,
-            currentLocation = currentLocation,
             isReproducible = responseInfo?.isReproducible,
             event = event,
             isCached = searchSuggestion.isIndexableRecordSuggestion,

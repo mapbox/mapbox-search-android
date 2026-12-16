@@ -3,7 +3,6 @@ package com.mapbox.search
 import android.app.Application
 import com.mapbox.common.EventsServerOptions
 import com.mapbox.common.EventsService
-import com.mapbox.common.location.LocationProvider
 import com.mapbox.search.analytics.AnalyticsEventJsonParser
 import com.mapbox.search.analytics.AnalyticsServiceImpl
 import com.mapbox.search.analytics.SearchFeedbackEventsFactory
@@ -105,13 +104,11 @@ internal object MapboxSearchSdk {
         coreSearchEngine: CoreSearchEngineInterface,
     ) = createAnalyticsService(
         coreSearchEngine = coreSearchEngine,
-        locationProvider = settings.locationProvider,
         viewportProvider = settings.viewportProvider
     )
 
     private fun createAnalyticsService(
         coreSearchEngine: CoreSearchEngineInterface,
-        locationProvider: LocationProvider?,
         viewportProvider: ViewportProvider?,
     ): AnalyticsServiceImpl {
         val eventJsonParser = AnalyticsEventJsonParser()
@@ -131,7 +128,6 @@ internal object MapboxSearchSdk {
             eventsService = eventsService,
             eventsJsonParser = eventJsonParser,
             feedbackEventsFactory = searchFeedbackEventsFactory,
-            locationProvider = locationProvider,
         )
     }
 }

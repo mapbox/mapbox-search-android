@@ -4,6 +4,7 @@ import com.mapbox.search.BaseTest
 import com.mapbox.search.analytics.events.AppMetadata
 import com.mapbox.search.analytics.events.SearchFeedbackEvent
 import org.json.JSONException
+import org.json.JSONObject
 import org.junit.Assert
 import org.junit.Test
 
@@ -76,6 +77,20 @@ internal class AnalyticsEventJsonParserTest : BaseTest() {
     }
 
     @Test
+    fun testFeedbackEventDropsLocationFields() {
+        val jsonParser = AnalyticsEventJsonParser()
+        // The fixture carries lat/lng and mapCenterLat/mapCenterLng, which older Search Native SDK templates emit.
+        val textJson = readFileFromAssets("search-feedback-event.json")
+
+        val serialized = JSONObject(jsonParser.serialize(jsonParser.parse(textJson)))
+
+        listOf("lat", "lng", "mapCenterLat", "mapCenterLng").forEach {
+            Assert.assertFalse("Unexpected key $it", serialized.has(it))
+        }
+        Assert.assertTrue(serialized.has("mapZoom"))
+    }
+
+    @Test
     fun testEmptyFeedbackEventParse() {
         val jsonParser = AnalyticsEventJsonParser()
         val textJson = readFileFromAssets("search-feedback-event-empty.json")
@@ -110,9 +125,7 @@ internal class AnalyticsEventJsonParserTest : BaseTest() {
 
         fun SearchFeedbackEvent.fillBaseSearchData() {
             created = "2020-05-16T23:06:35+0300"
-            latitude = 53.911334999999994
             limit = 10
-            longitude = 27.55140833333333
             proximity = doubleArrayOf(27.55140833333333, 53.911334999999994)
             sessionIdentifier = "2068adda-16c0-4dfe-a5a1-4a08aee8a600"
             userAgent = "search-sdk-android-internal"
@@ -126,8 +139,6 @@ internal class AnalyticsEventJsonParserTest : BaseTest() {
             language = listOf("by")
             keyboardLocale = "by"
             mapZoom = 11.0f
-            mapCenterLatitude = 10.1
-            mapCenterLongitude = 11.1234567
             schema = "test-schema-1.0"
         }
     }

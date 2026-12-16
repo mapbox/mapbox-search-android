@@ -122,7 +122,6 @@ internal class SearchFeedbackEventsFactoryTest {
                         createTestCoreSearchResponseSuccess(
                             results = listOf(TEST_SEARCH_RESULT.mapToCore())
                         ).mapToBase(),
-                        TEST_USER_LOCATION,
                         isReproducible = true,
                         event = FeedbackEvent(
                             reason = "Missing routable point",
@@ -140,8 +139,6 @@ internal class SearchFeedbackEventsFactoryTest {
                                 event = SearchFeedbackEvent.EVENT_NAME
                                 cached = searchResult.indexableRecord != null
                                 created = TEST_EVENT_CREATION_DATE
-                                latitude = TEST_USER_LOCATION.latitude()
-                                longitude = TEST_USER_LOCATION.longitude()
                                 resultIndex = TEST_SEARCH_RESULT.serverIndex
                                 orientation = TEST_REQUEST_OPTIONS.requestContext.screenOrientation?.rawValue
                                 userAgent = TEST_USER_AGENT
@@ -161,8 +158,6 @@ internal class SearchFeedbackEventsFactoryTest {
                                 selectedItemName = searchResult.base.rawSearchResult.names.first()
                                 keyboardLocale = TEST_LOCALE.language
                                 mapZoom = calculateMapZoom(TEST_VIEWPORT)
-                                mapCenterLatitude = TEST_VIEWPORT.centerLatitude()
-                                mapCenterLongitude = TEST_VIEWPORT.centerLongitude()
                                 resultId = when (isCached) {
                                     true -> null
                                     false -> searchResult.id
@@ -205,7 +200,6 @@ internal class SearchFeedbackEventsFactoryTest {
                     createTestCoreSearchResponseSuccess(
                         results = listOf(TEST_SEARCH_RESULT.mapToCore())
                     ).mapToBase(),
-                    TEST_USER_LOCATION,
                     isReproducible = true,
                     event = FeedbackEvent(
                         reason = "Missing routable point",
@@ -244,7 +238,6 @@ internal class SearchFeedbackEventsFactoryTest {
                         searchSuggestion.rawSearchResult,
                         searchSuggestion.requestOptions.mapToPlatform(),
                         null,
-                        TEST_USER_LOCATION,
                         isReproducible = true,
                         event = FeedbackEvent(
                             reason = "Missing routable point",
@@ -261,8 +254,6 @@ internal class SearchFeedbackEventsFactoryTest {
                                 event = SearchFeedbackEvent.EVENT_NAME
                                 cached = isCached
                                 created = TEST_EVENT_CREATION_DATE
-                                latitude = TEST_USER_LOCATION.latitude()
-                                longitude = TEST_USER_LOCATION.longitude()
                                 resultIndex = searchSuggestion.serverIndex
                                 orientation = TEST_REQUEST_OPTIONS.requestContext.screenOrientation?.rawValue
                                 userAgent = TEST_USER_AGENT
@@ -279,8 +270,6 @@ internal class SearchFeedbackEventsFactoryTest {
                                 feedbackText = "Fix, please!"
                                 selectedItemName = searchSuggestion.rawSearchResult.names.first()
                                 mapZoom = calculateMapZoom(TEST_VIEWPORT)
-                                mapCenterLatitude = TEST_VIEWPORT.centerLatitude()
-                                mapCenterLongitude = TEST_VIEWPORT.centerLongitude()
                                 keyboardLocale = TEST_LOCALE.language
                                 resultId = when (isCached) {
                                     true -> null
@@ -317,7 +306,6 @@ internal class SearchFeedbackEventsFactoryTest {
                     TEST_SERVER_SEARCH_SUGGESTION.rawSearchResult,
                     TEST_SERVER_SEARCH_SUGGESTION.requestOptions.mapToPlatform(),
                     null,
-                    TEST_USER_LOCATION,
                     isReproducible = true,
                     event = FeedbackEvent(
                         reason = "Missing routable point",
@@ -357,8 +345,7 @@ internal class SearchFeedbackEventsFactoryTest {
                         reason = "Missing routable point",
                         text = "Fix, please!",
                         screenshot = mockBitmap,
-                    ),
-                    TEST_USER_LOCATION
+                    )
                 )
                 Then("Feedback event contains all values") {
                     assertEqualsJsonify(
@@ -366,8 +353,6 @@ internal class SearchFeedbackEventsFactoryTest {
                             event = SearchFeedbackEvent.EVENT_NAME
                             cached = true
                             created = TEST_EVENT_CREATION_DATE
-                            latitude = TEST_USER_LOCATION.latitude()
-                            longitude = TEST_USER_LOCATION.longitude()
                             resultIndex = -1
                             userAgent = TEST_USER_AGENT
                             queryString = NO_QUERY_STRING
@@ -375,8 +360,6 @@ internal class SearchFeedbackEventsFactoryTest {
                             feedbackText = "Fix, please!"
                             selectedItemName = TEST_FAVORITE_RECORD.address?.formattedAddress(SearchAddress.FormatStyle.Full)
                             mapZoom = calculateMapZoom(TEST_VIEWPORT)
-                            mapCenterLatitude = TEST_VIEWPORT.centerLatitude()
-                            mapCenterLongitude = TEST_VIEWPORT.centerLongitude()
                             sessionIdentifier = NOT_AVAILABLE_SESSION_ID
                             feedbackId = TEST_UUID
                             if (BuildConfig.DEBUG) {
@@ -404,8 +387,7 @@ internal class SearchFeedbackEventsFactoryTest {
                         text = "Fix, please!",
                         screenshot = mockBitmap,
                         feedbackId = overriddenFeedbackId,
-                    ),
-                    TEST_USER_LOCATION
+                    )
                 )
                 Then("Feedback id should be $overriddenFeedbackId", overriddenFeedbackId, feedbackEvent.feedbackId)
             }
@@ -417,8 +399,7 @@ internal class SearchFeedbackEventsFactoryTest {
                         reason = "Missing routable point",
                         text = "Fix, please!",
                         screenshot = mockBitmap,
-                    ),
-                    TEST_USER_LOCATION
+                    )
                 )
                 Then("Feedback event contains all values") {
                     assertEqualsJsonify(
@@ -426,8 +407,6 @@ internal class SearchFeedbackEventsFactoryTest {
                             event = SearchFeedbackEvent.EVENT_NAME
                             cached = true
                             created = TEST_EVENT_CREATION_DATE
-                            latitude = TEST_USER_LOCATION.latitude()
-                            longitude = TEST_USER_LOCATION.longitude()
                             resultIndex = -1
                             userAgent = TEST_USER_AGENT
                             queryString = NO_QUERY_STRING
@@ -435,8 +414,6 @@ internal class SearchFeedbackEventsFactoryTest {
                             feedbackText = "Fix, please!"
                             selectedItemName = NO_ADDRESS_PLACEHOLDER
                             mapZoom = calculateMapZoom(TEST_VIEWPORT)
-                            mapCenterLatitude = TEST_VIEWPORT.centerLatitude()
-                            mapCenterLongitude = TEST_VIEWPORT.centerLongitude()
                             sessionIdentifier = NOT_AVAILABLE_SESSION_ID
                             feedbackId = TEST_UUID
                             if (BuildConfig.DEBUG) {
@@ -463,8 +440,7 @@ internal class SearchFeedbackEventsFactoryTest {
                         text = "Fix, please!",
                         screenshot = mockBitmap,
                         feedbackId = overriddenFeedbackId,
-                    ),
-                    TEST_USER_LOCATION
+                    )
                 )
                 Then("Feedback id should be $overriddenFeedbackId", overriddenFeedbackId, feedbackEvent.feedbackId)
             }
@@ -490,7 +466,6 @@ internal class SearchFeedbackEventsFactoryTest {
                         sessionId = TEST_SESSION_ID,
                         screenshot = mockBitmap
                     ),
-                    currentLocation = TEST_USER_LOCATION,
                     callback = callback,
                 )
 
@@ -499,8 +474,6 @@ internal class SearchFeedbackEventsFactoryTest {
                         expectedValue = SearchFeedbackEvent().apply {
                             event = SearchFeedbackEvent.EVENT_NAME
                             created = TEST_EVENT_CREATION_DATE
-                            latitude = TEST_USER_LOCATION.latitude()
-                            longitude = TEST_USER_LOCATION.longitude()
                             resultIndex = -1
                             orientation = TEST_REQUEST_OPTIONS.requestContext.screenOrientation?.rawValue
                             userAgent = TEST_USER_AGENT
@@ -518,8 +491,6 @@ internal class SearchFeedbackEventsFactoryTest {
                             selectedItemName = ""
                             keyboardLocale = TEST_LOCALE.language
                             mapZoom = calculateMapZoom(TEST_VIEWPORT)
-                            mapCenterLatitude = TEST_VIEWPORT.centerLatitude()
-                            mapCenterLongitude = TEST_VIEWPORT.centerLongitude()
                             sessionIdentifier = TEST_SESSION_ID
                             responseUuid = TEST_RESPONSE_UUID
                             feedbackId = TEST_UUID
@@ -561,7 +532,6 @@ internal class SearchFeedbackEventsFactoryTest {
                         screenshot = mockBitmap,
                         feedbackId = overriddenFeedbackId,
                     ),
-                    currentLocation = TEST_USER_LOCATION,
                     callback = callback,
                 )
 
@@ -596,7 +566,6 @@ internal class SearchFeedbackEventsFactoryTest {
                     TEST_SERVER_SEARCH_SUGGESTION.rawSearchResult,
                     options,
                     null,
-                    TEST_USER_LOCATION,
                     isReproducible = true,
                     event = FeedbackEvent(
                         reason = "Missing routable point",
@@ -635,7 +604,6 @@ internal class SearchFeedbackEventsFactoryTest {
         const val TEST_REQUEST_PARAMS_JSON: String = "{\"navigation_profile\":\"driving\",\"eta_type\":\"navigation\",\"route\":\"iikeFfygjVixNiwhAjvNkw\",\"route_geometry\":\"polyline6\",\"time_deviation\":1,\"sar_type\":\"isochrone\",\"origin\":[1.0,1.0]}"
         const val TEST_SEARCH_RESULTS_INFO_JSON: String = "{\"results\": [{\"name\": \"<Local item>\", \"address\": \"Starbucks, 1380 Pear Ave, Mountain View, California 94043, United States of America\", \"id\": \"some-starbucks-id\"}], \"multiStepSearch\": true}"
         const val TEST_SESSION_ID: String = "test-session-id"
-        val TEST_USER_LOCATION: Point = Point.fromLngLat(27.55140833333333, 53.911334999999994)
         val TEST_USER_PROXIMITY: Point = Point.fromLngLat(-88.2960988764769, 36.292616502438)
         val TEST_ORIGIN_LOCATION: Point = Point.fromLngLat(-88.3, 36.3)
         val TEST_VIEWPORT: BoundingBox = BoundingBox.fromLngLats(0.0, 0.0, 90.0, 45.0)
@@ -763,9 +731,5 @@ internal class SearchFeedbackEventsFactoryTest {
         )
 
         private fun BoundingBox.coordinates(): List<Double> = listOf(west(), south(), east(), north())
-
-        private fun BoundingBox.centerLatitude() = (north() + south()) / 2
-
-        private fun BoundingBox.centerLongitude() = (east() + west()) / 2
     }
 }

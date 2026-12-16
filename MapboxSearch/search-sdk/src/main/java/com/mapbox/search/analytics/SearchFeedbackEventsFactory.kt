@@ -2,7 +2,6 @@ package com.mapbox.search.analytics
 
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
-import com.mapbox.geojson.Point
 import com.mapbox.search.BuildConfig
 import com.mapbox.search.RequestOptions
 import com.mapbox.search.ViewportProvider
@@ -41,14 +40,12 @@ internal class SearchFeedbackEventsFactory(
     @SuppressLint("WrongConstant")
     fun createSearchFeedbackEvent(
         event: MissingResultFeedbackEvent,
-        currentLocation: Point?,
         callback: CompletionCallback<SearchFeedbackEvent>
     ) {
         createSearchFeedbackEvent(
             baseRawSearchResult = null,
             requestOptions = event.responseInfo.requestOptions,
             searchResponse = event.responseInfo.coreSearchResponse,
-            currentLocation = currentLocation,
             isReproducible = event.responseInfo.isReproducible,
             event = FeedbackEvent(
                 reason = MISSING_RESULT_FEEDBACK_REASON,
@@ -65,7 +62,6 @@ internal class SearchFeedbackEventsFactory(
     fun createSearchFeedbackEvent(
         record: IndexableRecord,
         event: FeedbackEvent,
-        currentLocation: Point?,
     ): SearchFeedbackEvent {
         val formattedAddress = record.address?.formattedAddress(FormatStyle.Full)
 
@@ -81,7 +77,7 @@ internal class SearchFeedbackEventsFactory(
             queryString = ""
 
             // Optional fields
-            fillCommonData(currentLocation, event.feedbackId ?: uuidProvider.generateUUID())
+            fillCommonData(event.feedbackId ?: uuidProvider.generateUUID())
             cached = true // Agreed to mark local favorites as cached
             feedbackText = event.text
             screenshot = event.screenshot?.let(bitmapEncoder)
@@ -98,7 +94,6 @@ internal class SearchFeedbackEventsFactory(
         baseRawSearchResult: BaseRawSearchResult?,
         requestOptions: RequestOptions,
         searchResponse: BaseSearchResponse?,
-        currentLocation: Point?,
         isReproducible: Boolean? = null,
         event: FeedbackEvent? = null,
         isCached: Boolean? = null,
@@ -149,13 +144,11 @@ internal class SearchFeedbackEventsFactory(
                 // we don't want specify common data and cached flag, because it will
                 // be overridden during sending anyway.
                 if (!asTemplate) {
-                    fillCommonData(currentLocation, event?.feedbackId ?: uuidProvider.generateUUID())
+                    fillCommonData(event?.feedbackId ?: uuidProvider.generateUUID())
                     cached = isCached
                 } else {
                     // This properties might be populated by Core SDK, so
                     // clean up is needed.
-                    latitude = null
-                    longitude = null
                     userAgent = null
                 }
                 fallbackRequiredFields()
@@ -211,14 +204,10 @@ internal class SearchFeedbackEventsFactory(
         }
     }
 
-    private fun SearchFeedbackEvent.fillCommonData(currentLocation: Point?, feedbackId: String) {
-        latitude = currentLocation?.latitude()
-        longitude = currentLocation?.longitude()
+    private fun SearchFeedbackEvent.fillCommonData(feedbackId: String) {
         userAgent = providedUserAgent
-        viewportProvider?.getViewport()?.apply {
-            mapZoom = calculateMapZoom(this)
-            mapCenterLatitude = (north() + south()) / 2
-            mapCenterLongitude = (east() + west()) / 2
+        viewportProvider?.getViewport()?.let {
+            mapZoom = calculateMapZoom(it)
         }
         this.feedbackId = feedbackId
         // Absence of "isTest" field is treated as if "isTest = false".

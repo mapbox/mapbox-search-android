@@ -10,12 +10,6 @@ internal data class SearchFeedbackEvent(
     @SerializedName("created")
     var created: String? = null,
 
-    @SerializedName("lat")
-    var latitude: Double? = null,
-
-    @SerializedName("lng")
-    var longitude: Double? = null,
-
     @SerializedName("sessionIdentifier")
     var sessionIdentifier: String? = null,
 
@@ -60,12 +54,6 @@ internal data class SearchFeedbackEvent(
 
     @SerializedName("mapZoom")
     var mapZoom: Float? = null,
-
-    @SerializedName("mapCenterLat")
-    var mapCenterLatitude: Double? = null,
-
-    @SerializedName("mapCenterLng")
-    var mapCenterLongitude: Double? = null,
 
     @SerializedName("schema")
     var schema: String? = null,
@@ -127,15 +115,11 @@ internal data class SearchFeedbackEvent(
 
         other as SearchFeedbackEvent
 
-        if (latitude != other.latitude) return false
-        if (longitude != other.longitude) return false
         if (autocomplete != other.autocomplete) return false
         if (routing != other.routing) return false
         if (fuzzyMatch != other.fuzzyMatch) return false
         if (limit != other.limit) return false
         if (mapZoom != other.mapZoom) return false
-        if (mapCenterLatitude != other.mapCenterLatitude) return false
-        if (mapCenterLongitude != other.mapCenterLongitude) return false
         if (resultIndex != other.resultIndex) return false
         if (isTest != other.isTest) return false
         if (cached != other.cached) return false
@@ -169,15 +153,11 @@ internal data class SearchFeedbackEvent(
     }
 
     override fun hashCode(): Int {
-        var result = latitude?.hashCode() ?: 0
-        result = 31 * result + (longitude?.hashCode() ?: 0)
-        result = 31 * result + (autocomplete?.hashCode() ?: 0)
+        var result = autocomplete?.hashCode() ?: 0
         result = 31 * result + (routing?.hashCode() ?: 0)
         result = 31 * result + (fuzzyMatch?.hashCode() ?: 0)
         result = 31 * result + (limit ?: 0)
         result = 31 * result + (mapZoom?.hashCode() ?: 0)
-        result = 31 * result + (mapCenterLatitude?.hashCode() ?: 0)
-        result = 31 * result + (mapCenterLongitude?.hashCode() ?: 0)
         result = 31 * result + (resultIndex ?: 0)
         result = 31 * result + (isTest?.hashCode() ?: 0)
         result = 31 * result + (cached?.hashCode() ?: 0)
@@ -213,8 +193,6 @@ internal data class SearchFeedbackEvent(
         return "SearchFeedbackEvent(" +
                 "event=$event, " +
                 "created=$created, " +
-                "latitude=$latitude, " +
-                "longitude=$longitude, " +
                 "sessionIdentifier=$sessionIdentifier, " +
                 "userAgent=$userAgent, " +
                 "boundingBox=$boundingBox, " +
@@ -230,8 +208,6 @@ internal data class SearchFeedbackEvent(
                 "language=$language, " +
                 "keyboardLocale=$keyboardLocale, " +
                 "mapZoom=$mapZoom, " +
-                "mapCenterLatitude=$mapCenterLatitude, " +
-                "mapCenterLongitude=$mapCenterLongitude, " +
                 "schema=$schema, " +
                 "feedbackReason=$feedbackReason, " +
                 "feedbackText=$feedbackText, " +

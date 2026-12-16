@@ -4,9 +4,6 @@ import android.content.Context
 import com.mapbox.bindgen.Value
 import com.mapbox.common.Event
 import com.mapbox.common.EventsServiceInterface
-import com.mapbox.common.location.Location
-import com.mapbox.common.location.LocationProvider
-import com.mapbox.geojson.Point
 import com.mapbox.search.BuildConfig
 import com.mapbox.search.ResponseInfo
 import com.mapbox.search.analytics.AnalyticsEventJsonParser
@@ -18,11 +15,11 @@ import com.mapbox.search.base.logger.reinitializeLogImpl
 import com.mapbox.search.base.logger.resetLogImpl
 import com.mapbox.search.base.result.mapToBase
 import com.mapbox.search.common.CompletionCallback
-import com.mapbox.search.common.tests.FixedPointLocationEngine
 import com.mapbox.search.common.tests.TestExecutor
 import com.mapbox.search.common.tests.catchThrowable
 import com.mapbox.search.common.tests.createTestCoreSearchResponseSuccess
 import com.mapbox.search.result.SearchSuggestion
+import com.mapbox.search.tests_support.TestMainThreadWorker
 import com.mapbox.search.tests_support.createTestBaseSearchSuggestion
 import com.mapbox.search.tests_support.createTestRequestOptions
 import com.mapbox.test.dsl.TestCase
@@ -42,7 +39,6 @@ import kotlin.IllegalStateException
 internal class AnalyticsServiceImplTest {
 
     private lateinit var context: Context
-    private lateinit var locationProvider: LocationProvider
     private lateinit var eventsService: EventsServiceInterface
     private lateinit var eventsJsonParser: AnalyticsEventJsonParser
     private lateinit var feedbackEventsFactory: SearchFeedbackEventsFactory
@@ -54,12 +50,7 @@ internal class AnalyticsServiceImplTest {
 
     @BeforeEach
     fun setUp() {
-        val mockedLocation = mockk<Location>(relaxed = true)
-        every { mockedLocation.latitude } returns TEST_LOCATION.latitude()
-        every { mockedLocation.longitude } returns TEST_LOCATION.longitude()
-
         context = mockk(relaxed = true)
-        locationProvider = FixedPointLocationEngine(mockedLocation)
         eventsService = mockk(relaxed = true)
         eventsJsonParser = mockk()
         feedbackEventsFactory = mockk(relaxed = true)
@@ -72,7 +63,7 @@ internal class AnalyticsServiceImplTest {
         every { invalidMockedFeedbackEvent.isValid } returns false
 
         analyticsServiceImpl = AnalyticsServiceImpl(
-            eventsService, eventsJsonParser, feedbackEventsFactory, locationProvider
+            eventsService, eventsJsonParser, feedbackEventsFactory, TestMainThreadWorker()
         )
 
         every {
@@ -94,7 +85,6 @@ internal class AnalyticsServiceImplTest {
                     baseRawSearchResult = searchSuggestion.base.rawSearchResult,
                     requestOptions = searchSuggestion.requestOptions,
                     searchResponse = TEST_RESPONSE_INFO.coreSearchResponse,
-                    currentLocation = TEST_LOCATION,
                     isReproducible = true,
                     event = TEST_FEEDBACK_EVENT,
                     isCached = any(),
@@ -141,7 +131,6 @@ internal class AnalyticsServiceImplTest {
                     baseRawSearchResult = searchSuggestion.base.rawSearchResult,
                     requestOptions = searchSuggestion.requestOptions,
                     searchResponse = TEST_RESPONSE_INFO.coreSearchResponse,
-                    currentLocation = TEST_LOCATION,
                     isReproducible = true,
                     event = TEST_FEEDBACK_EVENT,
                     isCached = any(),
@@ -425,7 +414,6 @@ internal class AnalyticsServiceImplTest {
         const val TEST_SERIALIZED_FEEDBACK_EVENT_RAW = "{\"event\":\"search.feedback\"}"
         val TEST_SERIALIZED_FEEDBACK_EVENT = Event(requireNotNull(Value.fromJson(TEST_SERIALIZED_FEEDBACK_EVENT_RAW).value), null)
 
-        val TEST_LOCATION: Point = Point.fromLngLat(10.0, 20.0)
         val TEST_FEEDBACK_EVENT = FeedbackEvent("Missing routable point", "Fix, please!")
         val TEST_RESPONSE_INFO = ResponseInfo(
             requestOptions = createTestRequestOptions(),
