@@ -30,6 +30,7 @@ public final class com/mapbox/search/autocomplete/PlaceAutocompleteAddress : and
 	public static final field CREATOR Landroid/os/Parcelable$Creator;
 	public fun describeContents ()I
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlock ()Ljava/lang/String;
 	public final fun getCountry ()Ljava/lang/String;
 	public final fun getCountryIso1 ()Ljava/lang/String;
 	public final fun getCountryIso2 ()Ljava/lang/String;

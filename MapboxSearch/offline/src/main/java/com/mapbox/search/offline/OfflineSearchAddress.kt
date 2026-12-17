@@ -17,6 +17,12 @@ public class OfflineSearchAddress internal constructor(
     public val houseNumber: String?,
 
     /**
+     * Address block number. Used in Japanese addresses for the banchi: for "1丁目10-8", the block is "10"
+     * and [houseNumber] is "8". Null when the address has no block number.
+     */
+    public val block: String?,
+
+    /**
      * Address street.
      */
     public val street: String?,
@@ -49,7 +55,7 @@ public class OfflineSearchAddress internal constructor(
     /**
      * Address country.
      */
-    public val country: String?
+    public val country: String?,
 ) : Parcelable {
 
     /**
@@ -62,6 +68,7 @@ public class OfflineSearchAddress internal constructor(
         other as OfflineSearchAddress
 
         if (houseNumber != other.houseNumber) return false
+        if (block != other.block) return false
         if (street != other.street) return false
         if (neighborhood != other.neighborhood) return false
         if (locality != other.locality) return false
@@ -78,6 +85,7 @@ public class OfflineSearchAddress internal constructor(
      */
     override fun hashCode(): Int {
         var result = houseNumber?.hashCode() ?: 0
+        result = 31 * result + (block?.hashCode() ?: 0)
         result = 31 * result + (street?.hashCode() ?: 0)
         result = 31 * result + (neighborhood?.hashCode() ?: 0)
         result = 31 * result + (locality?.hashCode() ?: 0)
@@ -94,6 +102,7 @@ public class OfflineSearchAddress internal constructor(
     override fun toString(): String {
         return "OfflineSearchAddress(" +
                 "houseNumber=$houseNumber, " +
+                "block=$block, " +
                 "street=$street, " +
                 "neighborhood=$neighborhood, " +
                 "locality=$locality, " +
@@ -109,6 +118,7 @@ public class OfflineSearchAddress internal constructor(
 internal fun CoreSearchAddress.mapToOfflineSdkType(): OfflineSearchAddress {
     return OfflineSearchAddress(
         houseNumber = houseNumber?.nullIfEmpty(),
+        block = block?.nullIfEmpty(),
         street = street?.nullIfEmpty(),
         neighborhood = neighborhood?.nullIfEmpty(),
         locality = locality?.nullIfEmpty(),

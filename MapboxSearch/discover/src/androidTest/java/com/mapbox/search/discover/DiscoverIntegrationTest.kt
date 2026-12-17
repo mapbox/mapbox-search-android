@@ -199,6 +199,7 @@ internal class DiscoverIntegrationTest {
         assertEquals(
             DiscoverAddress(
                 houseNumber = "26",
+                block = null,
                 street = "26 Av. De l'Opéra",
                 neighborhood = "Paris",
                 locality = null,
@@ -209,7 +210,7 @@ internal class DiscoverIntegrationTest {
                 country = "France",
                 formattedAddress = "26 Av. de l'Opéra, 75001 Paris, France",
                 countryIso1 = "fra",
-                countryIso2 = "fr"
+                countryIso2 = "fr",
             ),
             first.address
         )
@@ -287,6 +288,7 @@ internal class DiscoverIntegrationTest {
         assertEquals(
             DiscoverAddress(
                 houseNumber = "26",
+                block = null,
                 street = "26 Av. De l'Opéra",
                 neighborhood = "Paris",
                 locality = null,
@@ -297,7 +299,7 @@ internal class DiscoverIntegrationTest {
                 country = "France",
                 formattedAddress = "26 Av. de l'Opéra, 75001 Paris, France",
                 countryIso1 = "fra",
-                countryIso2 = "fr"
+                countryIso2 = "fr",
             ),
             first.address
         )

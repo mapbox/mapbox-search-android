@@ -1374,14 +1374,16 @@ public final class com/mapbox/search/result/SearchAddress : android/os/Parcelabl
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final synthetic fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;)Lcom/mapbox/search/result/SearchAddress;
-	public static synthetic fun copy$default (Lcom/mapbox/search/result/SearchAddress;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;ILjava/lang/Object;)Lcom/mapbox/search/result/SearchAddress;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final synthetic fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;Ljava/lang/String;)Lcom/mapbox/search/result/SearchAddress;
+	public static synthetic fun copy$default (Lcom/mapbox/search/result/SearchAddress;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/mapbox/search/common/SearchAddressRegion;Lcom/mapbox/search/common/SearchAddressCountry;Ljava/lang/String;ILjava/lang/Object;)Lcom/mapbox/search/result/SearchAddress;
 	public fun describeContents ()I
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun formattedAddress ()Ljava/lang/String;
 	public final fun formattedAddress (Lcom/mapbox/search/result/SearchAddress$FormatStyle;)Ljava/lang/String;
 	public static synthetic fun formattedAddress$default (Lcom/mapbox/search/result/SearchAddress;Lcom/mapbox/search/result/SearchAddress$FormatStyle;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun getBlock ()Ljava/lang/String;
 	public final fun getCountry ()Ljava/lang/String;
 	public final fun getCountryInfo ()Lcom/mapbox/search/common/SearchAddressCountry;
 	public final fun getDistrict ()Ljava/lang/String;
@@ -1401,6 +1403,7 @@ public final class com/mapbox/search/result/SearchAddress : android/os/Parcelabl
 
 public final class com/mapbox/search/result/SearchAddress$Builder {
 	public fun <init> ()V
+	public final fun block (Ljava/lang/String;)Lcom/mapbox/search/result/SearchAddress$Builder;
 	public final fun build ()Lcom/mapbox/search/result/SearchAddress;
 	public final fun country (Ljava/lang/String;)Lcom/mapbox/search/result/SearchAddress$Builder;
 	public final fun countryInfo (Lcom/mapbox/search/common/SearchAddressCountry;)Lcom/mapbox/search/result/SearchAddress$Builder;

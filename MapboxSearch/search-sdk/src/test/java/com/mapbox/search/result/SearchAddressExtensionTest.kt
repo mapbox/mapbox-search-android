@@ -25,6 +25,7 @@ internal class SearchAddressExtensionTest {
                     Then("District should be <${expectedValue.district}> ", expectedValue.district, actualValue.district)
                     Then("Region should be <${expectedValue.region}> ", expectedValue.region, actualValue.region)
                     Then("Country should be <${expectedValue.country}> ", expectedValue.country, actualValue.country)
+                    Then("Block should be <${expectedValue.block}> ", expectedValue.block, actualValue.block)
                 }
             }
         }
@@ -45,11 +46,12 @@ internal class SearchAddressExtensionTest {
                     Then("District should be <${expectedValue.district}> ", expectedValue.district, actualValue.district)
                     Then("Region should be <${expectedValue.region}> ", expectedValue.region, actualValue.region)
                     Then("Country should be <${expectedValue.country}> ", expectedValue.country, actualValue.country)
+                    Then("Block should be <${expectedValue.block}> ", expectedValue.block, actualValue.block)
                 }
             }
 
             When("Convert CoreSearchAddress with empty fields to platform") {
-                val core = createCoreSearchAddress(defaultValue = "")
+                val core = createCoreSearchAddress(defaultValue = "", block = "")
                 val platform = createSearchAddress(defaultValue = null)
 
                 Then("Converted address should be $platform", platform, core.mapToPlatform())
@@ -68,6 +70,7 @@ internal class SearchAddressExtensionTest {
         val searchAddress7 = createSearchAddress(district = "district")
         val searchAddress8 = createSearchAddress(region = "region")
         val searchAddress9 = createSearchAddress(country = "country")
+        val searchAddress10 = createSearchAddress(block = "block")
 
         val coreSearchAddress1 = createCoreSearchAddress(houseNumber = "houseNumber")
         val coreSearchAddress2 = createCoreSearchAddress(street = "street")
@@ -78,6 +81,7 @@ internal class SearchAddressExtensionTest {
         val coreSearchAddress7 = createCoreSearchAddress(district = "district")
         val coreSearchAddress8 = createCoreSearchAddress(region = createCoreSearchAddressRegion("region"))
         val coreSearchAddress9 = createCoreSearchAddress(country = createCoreSearchAddressCountry("country"))
+        val coreSearchAddress10 = createCoreSearchAddress(block = "block")
 
         fun generatePlatformTestData() = mapOf(
             searchAddress1 to coreSearchAddress1,
@@ -89,6 +93,7 @@ internal class SearchAddressExtensionTest {
             searchAddress7 to coreSearchAddress7,
             searchAddress8 to coreSearchAddress8,
             searchAddress9 to coreSearchAddress9,
+            searchAddress10 to coreSearchAddress10,
         )
 
        fun generateCoreTestData() = mapOf(
@@ -101,6 +106,7 @@ internal class SearchAddressExtensionTest {
             coreSearchAddress7 to searchAddress7,
             coreSearchAddress8 to searchAddress8,
             coreSearchAddress9 to searchAddress9,
+            coreSearchAddress10 to searchAddress10,
         )
     }
 }

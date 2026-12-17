@@ -49,6 +49,7 @@ internal val filledCoreSearchAddress: CoreSearchAddress = createCoreSearchAddres
     district = "test-district",
     region = createCoreSearchAddressRegion("test-region"),
     country = createCoreSearchAddressCountry("test-country"),
+    block = "test-block",
 )
 
 internal val testBaseRawSearchResult: BaseRawSearchResult = createTestBaseRawSearchResult(

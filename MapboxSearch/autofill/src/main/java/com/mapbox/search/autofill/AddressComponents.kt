@@ -27,6 +27,13 @@ public class AddressComponents private constructor(
         get() = coreSdkAddress.houseNumber
 
     /**
+     * Address block number. Used in Japanese addresses for the banchi: for "1丁目10-8", the block is "10"
+     * and [houseNumber] is "8". Null when the address has no block number.
+     */
+    public val block: String?
+        get() = coreSdkAddress.block
+
+    /**
      * Address street.
      */
     public val street: String?
@@ -131,6 +138,7 @@ public class AddressComponents private constructor(
     override fun toString(): String {
         return "AddressComponents(" +
                 "houseNumber=$houseNumber, " +
+                "block=$block, " +
                 "street=$street, " +
                 "neighborhood=$neighborhood, " +
                 "locality=$locality, " +
@@ -168,6 +176,7 @@ public class AddressComponents private constructor(
                     district,
                     region?.name,
                     country?.name,
+                    block,
                 ).all { it.isNullOrEmpty() }
             }
     }

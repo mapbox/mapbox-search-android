@@ -85,6 +85,12 @@ public class SearchAddress @JvmOverloads public constructor(
      * Available only for the [ApiType.SEARCH_BOX] api type, otherwise null.
      */
     public val countryInfo: SearchAddressCountry? = null,
+
+    /**
+     * Address block number. Used in Japanese addresses for the banchi: for "1丁目10-8", the block is "10"
+     * and [houseNumber] is "8". Null when the address has no block number.
+     */
+    public val block: String? = null,
 ) : Parcelable {
 
     /**
@@ -132,6 +138,7 @@ public class SearchAddress @JvmOverloads public constructor(
         country: String? = this.country,
         regionInfo: SearchAddressRegion? = this.regionInfo,
         countryInfo: SearchAddressCountry? = this.countryInfo,
+        block: String? = this.block,
     ): SearchAddress {
         return SearchAddress(
             houseNumber = houseNumber,
@@ -145,6 +152,7 @@ public class SearchAddress @JvmOverloads public constructor(
             country = country,
             regionInfo = regionInfo,
             countryInfo = countryInfo,
+            block = block,
         )
     }
 
@@ -236,6 +244,7 @@ public class SearchAddress @JvmOverloads public constructor(
         if (country != other.country) return false
         if (regionInfo != other.regionInfo) return false
         if (countryInfo != other.countryInfo) return false
+        if (block != other.block) return false
 
         return true
     }
@@ -255,6 +264,7 @@ public class SearchAddress @JvmOverloads public constructor(
         result = 31 * result + (country?.hashCode() ?: 0)
         result = 31 * result + (regionInfo?.hashCode() ?: 0)
         result = 31 * result + (countryInfo?.hashCode() ?: 0)
+        result = 31 * result + (block?.hashCode() ?: 0)
         return result
     }
 
@@ -264,6 +274,7 @@ public class SearchAddress @JvmOverloads public constructor(
     override fun toString(): String {
         return "SearchAddress(" +
                 "houseNumber=$houseNumber, " +
+                "block=$block, " +
                 "street=$street, " +
                 "neighborhood=$neighborhood, " +
                 "locality=$locality, " +
@@ -293,6 +304,7 @@ public class SearchAddress @JvmOverloads public constructor(
         private var country: String? = null
         private var regionInfo: SearchAddressRegion? = null
         private var countryInfo: SearchAddressCountry? = null
+        private var block: String? = null
 
         internal constructor(searchAddress: SearchAddress) : this() {
             houseNumber = searchAddress.houseNumber
@@ -306,6 +318,7 @@ public class SearchAddress @JvmOverloads public constructor(
             country = searchAddress.country
             regionInfo = searchAddress.regionInfo
             countryInfo = searchAddress.countryInfo
+            block = searchAddress.block
         }
 
         /**
@@ -368,6 +381,11 @@ public class SearchAddress @JvmOverloads public constructor(
         }
 
         /**
+         * Sets address block number, such as the Japanese banchi.
+         */
+        public fun block(block: String): Builder = apply { this.block = block }
+
+        /**
          * Create [SearchAddress] instance from builder data.
          */
         public fun build(): SearchAddress = SearchAddress(
@@ -382,6 +400,7 @@ public class SearchAddress @JvmOverloads public constructor(
             country = country,
             regionInfo = regionInfo,
             countryInfo = countryInfo,
+            block = block,
         )
     }
 
@@ -528,7 +547,7 @@ internal fun SearchAddress.mapToCore(): CoreSearchAddress {
         district,
         regionInfo?.mapToCore() ?: region?.let { CoreSearchAddressRegion(it, null, null) },
         countryInfo?.mapToCore() ?: country?.let { CoreSearchAddressCountry(it, null, null) },
-        null,
+        block,
     )
 }
 
@@ -546,5 +565,6 @@ internal fun CoreSearchAddress.mapToPlatform(): SearchAddress {
         country = country?.name?.nullIfEmpty(),
         regionInfo = region?.mapToPlatform(),
         countryInfo = country?.mapToPlatform(),
+        block = block?.nullIfEmpty(),
     )
 }

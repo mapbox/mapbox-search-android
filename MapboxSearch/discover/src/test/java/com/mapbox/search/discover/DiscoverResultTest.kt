@@ -58,6 +58,7 @@ internal class DiscoverResultTest {
             district = "test-district",
             region = createCoreSearchAddressRegion("test-region"),
             country = createCoreSearchAddressCountry("test-country"),
+            block = "test-block",
         )
 
         val coreResult = createTestCoreSearchResult(
@@ -96,6 +97,7 @@ internal class DiscoverResultTest {
         assertEquals(coreAddress.district, discoverResult.address.district)
         assertEquals(coreAddress.region?.name, discoverResult.address.region)
         assertEquals(coreAddress.country?.name, discoverResult.address.country)
+        assertEquals(coreAddress.block, discoverResult.address.block)
         assertEquals(coreMetadata.countryIso1, discoverResult.address.countryIso1)
         assertEquals(coreMetadata.countryIso2, discoverResult.address.countryIso2)
     }

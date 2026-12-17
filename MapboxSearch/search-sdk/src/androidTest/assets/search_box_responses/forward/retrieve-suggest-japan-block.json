@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "coordinates": [
+          139.745433,
+          35.700784
+        ],
+        "type": "Point"
+      },
+      "properties": {
+        "name": "Test Place",
+        "mapbox_id": "test-id-japan",
+        "feature_type": "address",
+        "address": "飯田橋1丁目10-8",
+        "full_address": "日本、〒102-0072 東京都千代田区飯田橋1丁目10-8",
+        "place_formatted": "〒102-0072 東京都千代田区",
+        "context": {
+          "country": {
+            "name": "日本",
+            "country_code": "JP",
+            "country_code_alpha_3": "JPN"
+          },
+          "region": {
+            "name": "東京都",
+            "region_code": "13",
+            "region_code_full": "JP-13"
+          },
+          "postcode": {
+            "name": "102-0072"
+          },
+          "place": {
+            "name": "千代田区"
+          },
+          "locality": {
+            "name": "飯田橋"
+          },
+          "neighborhood": {
+            "name": "1丁目"
+          },
+          "block": {
+            "name": "10"
+          },
+          "address": {
+            "name": "飯田橋1丁目10-8",
+            "address_number": "8",
+            "street_name": "飯田橋1丁目10"
+          },
+          "street": {
+            "name": "飯田橋1丁目10"
+          }
+        },
+        "coordinates": {
+          "latitude": 35.700784,
+          "longitude": 139.745433
+        }
+      }
+    }
+  ],
+  "attribution": "© 2023 Mapbox and its suppliers. All rights reserved. Use of this data is subject to the Mapbox Terms of Service. (https://www.mapbox.com/about/maps/)"
+}

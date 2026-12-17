@@ -138,6 +138,44 @@ internal class SearchAddressTest {
         }
     }
 
+    @TestFactory
+    fun `Check block field`() = TestCase {
+        Given("SearchAddress with block") {
+            When("Use Builder to set block") {
+                val address = SearchAddress.Builder()
+                    .houseNumber(HOUSE_NUMBER)
+                    .block(BLOCK)
+                    .build()
+
+                Then("Block should be set", BLOCK, address.block)
+                Then("House number should be set", HOUSE_NUMBER, address.houseNumber)
+            }
+
+            When("Use copy() to change block") {
+                val address = FULL_SEARCH_ADDRESS.copy(block = "new block")
+
+                Then("Block should be changed", "new block", address.block)
+                Then("Address should not be equal to original", false, address == FULL_SEARCH_ADDRESS)
+            }
+
+            When("Use copy() without block") {
+                val address = FULL_SEARCH_ADDRESS.copy(houseNumber = "new house number")
+
+                Then("Block should be kept", BLOCK, address.block)
+            }
+
+            When("Format address with block") {
+                val withoutBlock = FULL_SEARCH_ADDRESS.copy(block = null)
+
+                Then(
+                    "Block should not be included in formatted address",
+                    withoutBlock.formattedAddress(SearchAddress.FormatStyle.Full),
+                    FULL_SEARCH_ADDRESS.formattedAddress(SearchAddress.FormatStyle.Full),
+                )
+            }
+        }
+    }
+
     @Test
     fun `toString(), equals(), hashCode() functions are correct`() {
         EqualsVerifier.forClass(SearchAddress::class.java)
@@ -158,6 +196,7 @@ internal class SearchAddressTest {
         const val DISTRICT = "district"
         const val REGION = "region"
         const val COUNTRY = "country"
+        const val BLOCK = "block"
 
         val REGION_INFO = SearchAddressRegion(
             name = "region name",
@@ -183,7 +222,7 @@ internal class SearchAddressTest {
             country = "",
             regionInfo = SearchAddressRegion("", "", ""),
             countryInfo = SearchAddressCountry("", "", ""),
-
+            block = "",
         )
         val NULL_SEARCH_ADDRESS = SearchAddress(
             houseNumber = null,
@@ -197,6 +236,7 @@ internal class SearchAddressTest {
             country = null,
             regionInfo = null,
             countryInfo = null,
+            block = null,
         )
         val FULL_SEARCH_ADDRESS = SearchAddress(
             houseNumber = HOUSE_NUMBER,
@@ -210,6 +250,7 @@ internal class SearchAddressTest {
             country = COUNTRY,
             regionInfo = REGION_INFO,
             countryInfo = COUNTRY_INFO,
+            block = BLOCK,
         )
     }
 }

@@ -1080,6 +1080,7 @@ package com.mapbox.search.result {
   }
 
   @kotlinx.parcelize.Parcelize public final class SearchAddress implements android.os.Parcelable {
+    ctor public SearchAddress(String? houseNumber = null, String? street = null, String? neighborhood = null, String? locality = null, String? postcode = null, String? place = null, String? district = null, String? region = null, String? country = null, com.mapbox.search.common.SearchAddressRegion? regionInfo = null, com.mapbox.search.common.SearchAddressCountry? countryInfo = null, String? block = null);
     ctor public SearchAddress(String? houseNumber = null, String? street = null, String? neighborhood = null, String? locality = null, String? postcode = null, String? place = null, String? district = null, String? region = null, String? country = null, com.mapbox.search.common.SearchAddressRegion? regionInfo = null, com.mapbox.search.common.SearchAddressCountry? countryInfo = null);
     ctor public SearchAddress(String? houseNumber = null, String? street = null, String? neighborhood = null, String? locality = null, String? postcode = null, String? place = null, String? district = null, String? region = null, String? country = null, com.mapbox.search.common.SearchAddressRegion? regionInfo = null);
     ctor public SearchAddress(String? houseNumber = null, String? street = null, String? neighborhood = null, String? locality = null, String? postcode = null, String? place = null, String? district = null, String? region = null, String? country = null);
@@ -1092,9 +1093,10 @@ package com.mapbox.search.result {
     ctor public SearchAddress(String? houseNumber = null, String? street = null);
     ctor public SearchAddress(String? houseNumber = null);
     ctor public SearchAddress();
-    method @kotlin.jvm.JvmSynthetic public com.mapbox.search.result.SearchAddress! copy(String houseNumber = houseNumber, String street = street, String neighborhood = neighborhood, String locality = locality, String postcode = postcode, String place = place, String district = district, String region = region, String country = country, com.mapbox.search.common.SearchAddressRegion? regionInfo = regionInfo, com.mapbox.search.common.SearchAddressCountry? countryInfo = countryInfo);
+    method @kotlin.jvm.JvmSynthetic public com.mapbox.search.result.SearchAddress! copy(String houseNumber = houseNumber, String street = street, String neighborhood = neighborhood, String locality = locality, String postcode = postcode, String place = place, String district = district, String region = region, String country = country, com.mapbox.search.common.SearchAddressRegion? regionInfo = regionInfo, com.mapbox.search.common.SearchAddressCountry? countryInfo = countryInfo, String block = block);
     method public String? formattedAddress(com.mapbox.search.result.SearchAddress.FormatStyle style = FormatStyle.Medium);
     method public String? formattedAddress();
+    method public String? getBlock();
     method public String? getCountry();
     method public com.mapbox.search.common.SearchAddressCountry? getCountryInfo();
     method public String? getDistrict();
@@ -1107,6 +1109,7 @@ package com.mapbox.search.result {
     method public com.mapbox.search.common.SearchAddressRegion? getRegionInfo();
     method public String? getStreet();
     method public com.mapbox.search.result.SearchAddress.Builder toBuilder();
+    property public final String? block;
     property public final String? country;
     property public final com.mapbox.search.common.SearchAddressCountry? countryInfo;
     property public final String? district;
@@ -1123,6 +1126,7 @@ package com.mapbox.search.result {
 
   public static final class SearchAddress.Builder {
     ctor public SearchAddress.Builder();
+    method public com.mapbox.search.result.SearchAddress.Builder block(String block);
     method public com.mapbox.search.result.SearchAddress build();
     method public com.mapbox.search.result.SearchAddress.Builder country(String country);
     method public com.mapbox.search.result.SearchAddress.Builder countryInfo(com.mapbox.search.common.SearchAddressCountry countryInfo);

@@ -41,21 +41,29 @@ internal class OfflineSearchAddressTest {
                 district = "test district",
                 region = createCoreSearchAddressRegion("test region"),
                 country = createCoreSearchAddressCountry("test country"),
+                block = "test block",
             )
 
             When("mapToOfflineSdkType() called") {
                 val offlineSearchAddress = OfflineSearchAddress(
                     houseNumber = "test houseNumber",
+                    block = "test block",
                     street = "test street",
                     neighborhood = "test neighborhood",
                     locality = "test locality",
                     postcode = "test postcode",
                     place = "test place",
                     region = "test region",
-                    country = "test country"
+                    country = "test country",
                 )
 
                 Then("Mapped object should be correct", offlineSearchAddress, baseAddress.mapToOfflineSdkType())
+            }
+
+            When("mapToOfflineSdkType() called for address with empty block") {
+                val mapped = createCoreSearchAddress(houseNumber = "8", block = "").mapToOfflineSdkType()
+
+                Then("Block should be null", null, mapped.block)
             }
         }
     }

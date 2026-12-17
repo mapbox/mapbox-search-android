@@ -15,6 +15,12 @@ public class DiscoverAddress internal constructor(
     public val houseNumber: String?,
 
     /**
+     * Address block number. Used in Japanese addresses for the banchi: for "1丁目10-8", the block is "10"
+     * and [houseNumber] is "8". Null when the address has no block number.
+     */
+    public val block: String?,
+
+    /**
      * Address street.
      */
     public val street: String?,
@@ -80,6 +86,7 @@ public class DiscoverAddress internal constructor(
         other as DiscoverAddress
 
         if (houseNumber != other.houseNumber) return false
+        if (block != other.block) return false
         if (street != other.street) return false
         if (neighborhood != other.neighborhood) return false
         if (locality != other.locality) return false
@@ -100,6 +107,7 @@ public class DiscoverAddress internal constructor(
      */
     override fun hashCode(): Int {
         var result = houseNumber?.hashCode() ?: 0
+        result = 31 * result + (block?.hashCode() ?: 0)
         result = 31 * result + (street?.hashCode() ?: 0)
         result = 31 * result + (neighborhood?.hashCode() ?: 0)
         result = 31 * result + (locality?.hashCode() ?: 0)
@@ -120,6 +128,7 @@ public class DiscoverAddress internal constructor(
     override fun toString(): String {
         return "DiscoverAddress(" +
                 "houseNumber=$houseNumber, " +
+                "block=$block, " +
                 "street=$street, " +
                 "neighborhood=$neighborhood, " +
                 "locality=$locality, " +

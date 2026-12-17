@@ -48,6 +48,41 @@ internal class HistoryRecordsSerializerTest : BaseTest() {
     }
 
     @Test
+    fun testAddressBlockIsTheSameAfterSerialization() {
+        val record = TEST_RECORD.copy(
+            address = SearchAddress(
+                houseNumber = "8",
+                street = "飯田橋1丁目10",
+                country = "日本",
+                countryInfo = SearchAddressCountry("日本", "JP", "JPN"),
+                block = "10",
+            )
+        )
+
+        val deserialized = serializer.deserialize(serializer.serialize(listOf(record)))
+
+        Assert.assertEquals(listOf(record), deserialized)
+        Assert.assertEquals("10", deserialized.single().address?.block)
+    }
+
+    @Test
+    fun testDeserializeDataSavedWithoutBlock() {
+        val json = readBytesFromAssets("test_data_search_history.json")
+        Assert.assertFalse(
+            "Fixture must stay in the format saved before `block` was added",
+            String(json).contains("\"block\""),
+        )
+
+        val deserialized = serializer.deserialize(json)
+
+        Assert.assertEquals(3, deserialized.size)
+        deserialized.forEach { record ->
+            Assert.assertNotNull(record.address)
+            Assert.assertNull(record.address?.block)
+        }
+    }
+
+    @Test
     fun testDeserializeEmptyByteArray() {
         val deserialized = serializer.deserialize(ByteArray(0))
         Assert.assertEquals(emptyList<HistoryRecord>(), deserialized)

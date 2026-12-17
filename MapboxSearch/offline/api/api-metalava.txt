@@ -123,6 +123,7 @@ package com.mapbox.search.offline {
   }
 
   @kotlinx.parcelize.Parcelize public final class OfflineSearchAddress implements android.os.Parcelable {
+    method public String? getBlock();
     method public String? getCountry();
     method public String? getHouseNumber();
     method public String? getLocality();
@@ -131,6 +132,7 @@ package com.mapbox.search.offline {
     method public String? getPostcode();
     method public String? getRegion();
     method public String? getStreet();
+    property public final String? block;
     property public final String? country;
     property public final String? houseNumber;
     property public final String? locality;

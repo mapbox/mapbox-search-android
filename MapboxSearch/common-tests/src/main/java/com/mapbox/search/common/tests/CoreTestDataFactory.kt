@@ -294,6 +294,7 @@ fun createCoreSearchAddress(
     district: String? = defaultValue,
     region: SearchAddressRegion? = null,
     country: SearchAddressCountry? = null,
+    block: String? = null,
 ) = SearchAddress(
     houseNumber,
     street,
@@ -304,7 +305,7 @@ fun createCoreSearchAddress(
     district,
     region ?: defaultValue?.let { createCoreSearchAddressRegion(name = it) },
     country ?: defaultValue?.let { createCoreSearchAddressCountry(name = it) },
-    null,
+    block,
 )
 
 fun createTestCoreRequestOptions(

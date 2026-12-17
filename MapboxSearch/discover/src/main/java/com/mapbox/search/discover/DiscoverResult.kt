@@ -116,6 +116,7 @@ public class DiscoverResult internal constructor(
             with(result) {
                 val discoverAddress = DiscoverAddress(
                     houseNumber = address?.houseNumber?.nullIfEmpty(),
+                    block = address?.block?.nullIfEmpty(),
                     street = address?.street?.nullIfEmpty(),
                     neighborhood = address?.neighborhood?.nullIfEmpty(),
                     locality = address?.locality?.nullIfEmpty(),
@@ -126,7 +127,7 @@ public class DiscoverResult internal constructor(
                     country = address?.country?.name?.nullIfEmpty(),
                     formattedAddress = result.fullAddress ?: result.descriptionText,
                     countryIso1 = metadata?.countryIso1,
-                    countryIso2 = metadata?.countryIso2
+                    countryIso2 = metadata?.countryIso2,
                 )
 
                 return DiscoverResult(

@@ -34,6 +34,7 @@ internal class AddressComponentsTest {
             district = "Paris district",
             region = createCoreSearchAddressRegion("Paris region"),
             country = createCoreSearchAddressCountry("France"),
+            block = "10",
         )
 
         val coreMetadata = createCoreResultMetadata(
@@ -61,6 +62,7 @@ internal class AddressComponentsTest {
                 createCoreSearchAddressCountry(it)
             }
         )
+        assertEquals(searchAddress.block, addressComponents.block)
         assertEquals(coreMetadata.countryIso1, addressComponents.countryIso1)
         assertEquals(coreMetadata.countryIso2, addressComponents.countryIso2)
     }
@@ -74,6 +76,7 @@ internal class AddressComponentsTest {
             )
         )
         assertNull(AddressComponents.fromCoreSdkAddress(createCoreSearchAddress(), mockk()))
+        assertNotNull(AddressComponents.fromCoreSdkAddress(createCoreSearchAddress(block = "10"), mockk()))
     }
 
     @Test

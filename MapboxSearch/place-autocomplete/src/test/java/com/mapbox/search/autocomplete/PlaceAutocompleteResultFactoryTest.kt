@@ -77,6 +77,7 @@ internal class PlaceAutocompleteResultFactoryTest {
         assertEquals(baseResult.addresses?.first()?.district, result.address?.district)
         assertEquals(baseResult.addresses?.first()?.region?.name, result.address?.region)
         assertEquals(baseResult.addresses?.first()?.country?.name, result.address?.country)
+        assertEquals("test-block", result.address?.block)
         assertEquals(baseResult.metadata?.countryIso1, result.address?.countryIso1)
         assertEquals(baseResult.metadata?.countryIso2, result.address?.countryIso2)
 

@@ -15,6 +15,7 @@ internal data class SearchAddressDAO(
     @SerializedName("country") val country: String? = null,
     @SerializedName("regionInfo") val regionInfo: SearchAddressRegionDAO? = null,
     @SerializedName("countryInfo") val countryInfo: SearchAddressCountryDAO? = null,
+    @SerializedName("block") val block: String? = null,
 ) : DataAccessObject<SearchAddress> {
 
     override val isValid: Boolean
@@ -46,6 +47,7 @@ internal data class SearchAddressDAO(
             country = country,
             regionInfo = resultingRegionInfo?.createData(),
             countryInfo = resultingCountryInfo?.createData(),
+            block = block,
         )
     }
 
@@ -66,6 +68,7 @@ internal data class SearchAddressDAO(
                     country = country,
                     regionInfo = SearchAddressRegionDAO.create(regionInfo),
                     countryInfo = SearchAddressCountryDAO.create(countryInfo),
+                    block = block,
                 )
             }
         }

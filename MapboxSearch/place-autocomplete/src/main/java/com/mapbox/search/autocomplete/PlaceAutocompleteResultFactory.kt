@@ -105,6 +105,7 @@ internal class PlaceAutocompleteResultFactory {
         with(result) {
             return PlaceAutocompleteAddress(
                 houseNumber = address?.houseNumber?.nullIfEmpty(),
+                block = address?.block?.nullIfEmpty(),
                 street = address?.street?.nullIfEmpty(),
                 neighborhood = address?.neighborhood?.nullIfEmpty(),
                 locality = address?.locality?.nullIfEmpty(),
@@ -115,7 +116,7 @@ internal class PlaceAutocompleteResultFactory {
                 country = address?.country?.name?.nullIfEmpty(),
                 formattedAddress = result.formattedAddress(),
                 countryIso1 = metadata?.countryIso1,
-                countryIso2 = metadata?.countryIso2
+                countryIso2 = metadata?.countryIso2,
             )
         }
     }

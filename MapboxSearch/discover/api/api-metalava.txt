@@ -22,6 +22,7 @@ package com.mapbox.search.discover {
   }
 
   @kotlinx.parcelize.Parcelize public final class DiscoverAddress implements android.os.Parcelable {
+    method public String? getBlock();
     method public String? getCountry();
     method public String? getCountryIso1();
     method public String? getCountryIso2();
@@ -34,6 +35,7 @@ package com.mapbox.search.discover {
     method public String? getPostcode();
     method public String? getRegion();
     method public String? getStreet();
+    property public final String? block;
     property public final String? country;
     property public final String? countryIso1;
     property public final String? countryIso2;

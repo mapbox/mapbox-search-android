@@ -237,6 +237,7 @@ internal fun createSearchAddress(
     district: String? = defaultValue,
     region: String? = defaultValue,
     country: String? = defaultValue,
+    block: String? = null,
 ) = SearchAddress(
     houseNumber = houseNumber,
     street = street,
@@ -246,7 +247,8 @@ internal fun createSearchAddress(
     place = place,
     district = district,
     region = region,
-    country = country
+    country = country,
+    block = block,
 )
 
 @JvmSynthetic

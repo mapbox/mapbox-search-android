@@ -221,6 +221,7 @@ internal class PlaceAutocompleteIntegrationTest {
         assertEquals(
             PlaceAutocompleteAddress(
                 houseNumber = "901",
+                block = null,
                 street = "15th St Nw",
                 neighborhood = "Downtown",
                 locality = null,

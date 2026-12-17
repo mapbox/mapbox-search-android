@@ -790,6 +790,46 @@ internal class SearchEngineIntegrationTest : BaseTest() {
     }
 
     @Test
+    fun testSuggestionSelectionWithAddressBlock() {
+        mockServer.enqueue(createSuccessfulResponse("search_box_responses/forward/suggestions-successful.json"))
+        mockServer.enqueue(createSuccessfulResponse("search_box_responses/forward/retrieve-suggest-japan-block.json"))
+
+        val suggestions = searchEngine.searchBlocking(TEST_QUERY).requireSuggestions()
+        val searchResult = searchEngine.selectBlocking(suggestions.first()).requireResult().result
+
+        assertEquals(
+            SearchAddress(
+                houseNumber = "8",
+                street = "飯田橋1丁目10",
+                neighborhood = "1丁目",
+                locality = "飯田橋",
+                postcode = "102-0072",
+                place = "千代田区",
+                region = "東京都",
+                country = "日本",
+                regionInfo = SearchAddressRegion("東京都", "13", "JP-13"),
+                countryInfo = SearchAddressCountry("日本", "JP", "JPN"),
+                block = "10",
+            ),
+            searchResult.address
+        )
+
+        val historyRecord = historyDataProvider.getAllBlocking().single()
+        assertEquals("10", historyRecord.address?.block)
+    }
+
+    @Test
+    fun testSuggestionSelectionWithoutAddressBlock() {
+        mockServer.enqueue(createSuccessfulResponse("search_box_responses/forward/suggestions-successful.json"))
+        mockServer.enqueue(createSuccessfulResponse("search_box_responses/forward/retrieve-suggest.json"))
+
+        val suggestions = searchEngine.searchBlocking(TEST_QUERY).requireSuggestions()
+        val searchResult = searchEngine.selectBlocking(suggestions.first()).requireResult().result
+
+        assertNull(searchResult.address?.block)
+    }
+
+    @Test
     fun testIncorrectMetadataParsing() {
         mockServer.enqueueResponse("search_box_responses/forward/suggestions-successful.json")
         mockServer.enqueueResponse("search_box_responses/forward/retrieve-suggest-incorrect-metadata.json")
