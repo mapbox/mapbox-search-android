@@ -1,74 +1,13 @@
 # Changelog for the Mapbox Search SDK for Android
 
-## 2.38.0-rc.1
+## 2.35.6
 
 ### Mapbox dependencies
-- Search Native SDK `2.38.0-rc.1`
-- Common SDK `24.38.0-rc.1`
-- Maps SDK `11.38.0-rc.1`
+- Search Native SDK `2.35.6`
+- Common SDK `24.35.6`
+- Maps SDK `11.35.6`
 
 
-
-## 2.37.1
-
-### Mapbox dependencies
-- Search Native SDK `2.37.1`
-- Common SDK `24.37.1`
-- Maps SDK `11.37.1`
-
-
-
-## 2.37.0
-
-### Mapbox dependencies
-- Search Native SDK `2.37.0`
-- Common SDK `24.37.0`
-- Maps SDK `11.37.0`
-
-
-
-## 2.37.0-rc.2
-
-### Mapbox dependencies
-- Search Native SDK `2.37.0-rc.2`
-- Common SDK `24.37.0-rc.2`
-- Maps SDK `11.37.0-rc.2`
-
-
-
-## 2.37.0-rc.1
-
-### Mapbox dependencies
-- Search Native SDK `2.37.0-rc.1`
-- Common SDK `24.37.0-rc.1`
-- Maps SDK `11.37.0-rc.1`
-
-
-
-## 2.36.1
-
-### Mapbox dependencies
-- Search Native SDK `2.36.1`
-- Common SDK `24.36.1`
-- Maps SDK `11.36.1`
-
-
-
-## 2.36.0
-
-### Mapbox dependencies
-- Search Native SDK `2.36.0`
-- Common SDK `24.36.0`
-- Maps SDK `11.36.0`
-
-
-
-## 2.36.0-rc.1
-
-### Mapbox dependencies
-- Search Native SDK `2.36.0-rc.1`
-- Common SDK `24.36.0-rc.1`
-- Maps SDK `11.36.0-rc.1`
 
 ## 2.35.5
 
